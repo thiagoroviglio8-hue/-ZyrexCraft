@@ -28,6 +28,32 @@ module.exports = {
 
   if (!i.isButton()) return;
 
+  if (i.customId === "rules:discord" || i.customId === "rules:minecraft") {
+   const discordRules = i.customId === "rules:discord";
+   const rulesEmbed = new EmbedBuilder()
+    .setColor(0x1677FF)
+    .setTitle(discordRules ? "💬 REGLAS DE DISCORD" : "⛏️ REGLAS DE MINECRAFT")
+    .setDescription(discordRules
+      ? [
+          "**1. Respeto:** trata bien a todos los miembros. No se permiten insultos, acoso ni discriminación.",
+          "**2. Spam:** evita mensajes repetidos, flood y menciones innecesarias.",
+          "**3. Publicidad:** no publiques invitaciones o promociones sin autorización del equipo.",
+          "**4. Contenido:** no compartas contenido ilegal, explícito o que pueda perjudicar a otros.",
+          "**5. Staff:** respeta las indicaciones del equipo y utiliza los canales correspondientes para pedir ayuda.",
+          "**6. Convivencia:** no provoques discusiones ni intentes evadir sanciones."
+        ].join("\n\n")
+      : [
+          "**1. Juego limpio:** no uses hacks, clientes modificados para obtener ventajas ni trampas.",
+          "**2. Bugs y exploits:** no abuses de errores del servidor; informa al equipo si encuentras uno.",
+          "**3. Respeto:** no acoses, amenaces ni molestes intencionalmente a otros jugadores.",
+          "**4. Construcciones y terrenos:** respeta las construcciones y pertenencias de los demás.",
+          "**5. Chat:** no hagas spam, publicidad no autorizada ni compartas contenido inapropiado.",
+          "**6. Staff:** sigue las indicaciones del equipo y presenta pruebas si necesitas reportar un problema."
+        ].join("\n\n"))
+    .setFooter({ text: "CircuMC Network • El incumplimiento puede conllevar sanciones" });
+   return i.reply({ embeds: [rulesEmbed], ephemeral: true });
+  }
+
   if (i.customId === "suggest_up" || i.customId === "suggest_down") {
    const entry = db.all().suggestions[i.message.id];
    if (!entry) return i.reply({ content: "Esta sugerencia ya no está disponible.", ephemeral: true });
