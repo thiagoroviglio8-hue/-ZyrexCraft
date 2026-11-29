@@ -1,6 +1,6 @@
 const fs = require("node:fs");
 const path = require("node:path");
-const { Client, Collection, GatewayIntentBits, Partials } = require("discord.js");
+const { Client, Collection, GatewayIntentBits, Partials, EmbedBuilder } = require("discord.js");
 const config = require("./config");
 const db = require("./database/store");
 const registerCommands = require("./utils/registerCommands");
@@ -85,7 +85,21 @@ client.on("guildMemberAdd", async member => {
   }
 
   const channel = config.channels.welcome ? member.guild.channels.cache.get(config.channels.welcome) : null;
-  if (channel) channel.send(`👋 ¡Bienvenido/a ${member} a **CircuMC**!`).catch(() => {});
+  if (channel) {
+    const welcomeEmbed = new EmbedBuilder()
+      .setColor(0x1677FF)
+      .setTitle("🔮 CircuMC • Network")
+      .setDescription(`¡Bienvenido/a ${member} a nuestra comunidad!\n\n👤 **Eres nuestro usuario número:** ${member.guild.memberCount}\n\n¡Gracias por unirte a nuestro Discord! 💙`)
+      .addFields(
+        { name: "🛒 TIENDA OFICIAL", value: "[circumc.netlify.app](https://circumc.netlify.app/)", inline: false },
+        { name: "☕ IP JAVA", value: "`circumc.play.minekube.net`", inline: true },
+        { name: "🪨 BEDROCK", value: "Puerto: `25565`", inline: true }
+      )
+      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+      .setFooter({ text: "CircuMC Network • ¡Disfruta tu estadía!" })
+      .setTimestamp();
+    channel.send({ embeds: [welcomeEmbed] }).catch(() => {});
+  }
 });
 
 client.on("guildMemberRemove", async member => {
