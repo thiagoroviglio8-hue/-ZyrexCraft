@@ -113,7 +113,7 @@ module.exports = {
    const ticketEmbed = new EmbedBuilder()
     .setColor(0x1677FF)
     .setTitle(`${type.emoji || "🎫"} ${type.name}`)
-    .setDescription(type.description + `\n\nHola ${i.user}, cuéntanos con detalle cómo podemos ayudarte. El equipo te atenderá cuando esté disponible.`)
+    .setDescription(type.message || (type.description + `\n\nHola ${i.user}, cuéntanos con detalle cómo podemos ayudarte. El equipo te atenderá cuando esté disponible.`))
     .setFooter({ text: "CircuMC Network • Centro de soporte" })
     .setTimestamp();
    await channel.send({
