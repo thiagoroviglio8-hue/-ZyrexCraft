@@ -1,6 +1,6 @@
 const {
   SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder, ActionRowBuilder,
-  StringSelectMenuBuilder, ChannelType, ButtonBuilder, ButtonStyle
+  StringSelectMenuBuilder, ButtonBuilder, ButtonStyle
 } = require("discord.js");
 const db = require("../database/store");
 
