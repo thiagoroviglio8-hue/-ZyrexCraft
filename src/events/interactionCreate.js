@@ -70,7 +70,9 @@ module.exports = {
 
   if (i.isButton() && i.customId.startsWith("ticketcfg:")) {
    if (!i.memberPermissions?.has(PermissionsBitField.Flags.ManageGuild)) {
-    return i.reply({ content: "N   const action = i.customId.split(":")[1];
+    return i.reply({ content: "No tienes permiso para configurar los tickets.", ephemeral: true });
+   }
+   const action = i.customId.split(":")[1];
    const all = db.all();
    all.settings ||= {};
    all.settings[i.guildId] ||= {};
@@ -80,7 +82,7 @@ module.exports = {
 
    if (action === "list") {
     const lines = settings.ticketTypes.map((t, n) => `${n + 1}. ${t.emoji || "🎫"} **${t.name}** — ${t.description}`);
-    return i.reply({ content: lines.length ? `**Tipos configurados:**\n${lines.join("\n")}` : "Todavía no hay tipos. Pulsa «Añadir tipo».", ephemeral: true });
+    return i.reply({ content: lines.length ? `**Tipos configurados:**\\n${lines.join("\\n")}` : "Todavía no hay tipos. Pulsa «Añadir tipo».", ephemeral: true });
    }
    if (action === "publish") {
     if (!settings.ticketTypes.length) return i.reply({ content: "Primero pulsa «Añadir tipo» para crear al menos una opción.", ephemeral: true });
@@ -128,7 +130,7 @@ module.exports = {
     const categoryId = config.channels.ticketCategory || i.channel?.parentId;
     const category = categoryId ? await i.guild.channels.fetch(categoryId).catch(() => null) : null;
     if (!category || category.type !== ChannelType.GuildCategory) {
-     return i.reply({ content: "No hay una categoría predeterminada configurada. Crea una categoría llamada «TICKETS» y configura TICKETS_CATEGORY_ID en el bot, o abre /ticket config desde un canal dentro de esa categoría.", ephemeral: true });
+     return i.reply({ content: "Para crear tickets, configura una categoría predeterminada: abre /ticket config desde un canal que esté dentro de la categoría donde quieres guardar los tickets, o configura TICKETS_CATEGORY_ID en el bot.", ephemeral: true });
     }
     if (settings.ticketTypes.some(t => t.name.toLowerCase() === name.toLowerCase())) return i.reply({ content: "Ya existe un tipo con ese nombre.", ephemeral: true });
     if (settings.ticketTypes.length >= 25) return i.reply({ content: "Discord permite hasta 25 tipos de ticket.", ephemeral: true });
@@ -149,10 +151,6 @@ module.exports = {
     settings.ticketPanel.description = i.fields.getTextInputValue("description");
     db.save();
     return i.reply({ content: "✅ Panel actualizado. Pulsa «Publicar menú» para enviar los cambios.", ephemeral: true });
-   }
-  }
-
-licar menú» para enviar la versión nueva.", ephemeral: true });
    }
   }
 
