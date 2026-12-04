@@ -112,7 +112,7 @@ module.exports = {
         .addOptions(settings.ticketTypes.map((t, index) => ({
           label: t.name.slice(0, 100),
           description: t.description.slice(0, 100),
-          value: String(index),
+          value: t.name,
           emoji: t.emoji || "🎫"
         })));
 
