@@ -68,6 +68,91 @@ module.exports = {
    return i.update({ components: [row] });
   }
 
+  if (i.isButton() && i.customId.startsWith("ticketcfg:")) {
+   if (!i.memberPermissions?.has(PermissionsBitField.Flags.ManageGuild)) {
+    return i.reply({ content: "No tienes permiso para configurar los tickets.", ephemeral: true });
+   }
+   const { ModalBuilder, TextInputBuilder, TextInputStyle } = require("discord.js");
+   const action = i.customId.split(":")[1];
+   const settings = db.all().settings?.[i.guildId] || { ticketTypes: [], ticketPanel: { title: "🎫 Centro de soporte • CircuMC", description: "Selecciona el motivo por el que necesitas ayuda." } };
+   settings.ticketTypes ||= [];
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • CircuMC", description: "Selecciona el motivo por el que necesitas ayuda." };
+
+   if (action === "list") {
+    const lines = settings.ticketTypes.map((t, n) => `${n + 1}. ${t.emoji || "🎫"} **${t.name}** — ${t.description} (<#${t.categoryId}>)`);
+    return i.reply({ content: lines.length ? `**Tipos configurados:**\\n${lines.join("\\n")}` : "Todavía no hay tipos de ticket configurados.", ephemeral: true });
+   }
+   if (action === "publish") {
+    if (!settings.ticketTypes.length) return i.reply({ content: "Primero añade al menos un tipo de ticket desde este panel.", ephemeral: true });
+    const embed = new EmbedBuilder().setColor(0x1677FF).setTitle(settings.ticketPanel.title).setDescription(settings.ticketPanel.description).setFooter({ text: "CircuMC Network • Centro de soporte" }).setTimestamp();
+    const menu = new StringSelectMenuBuilder().setCustomId("ticket:select").setPlaceholder("Selecciona qué tipo de ayuda necesitas...").addOptions(settings.ticketTypes.map(t => ({
+     label: t.name.slice(0, 100), description: t.description.slice(0, 100), value: t.name, emoji: t.emoji || "🎫"
+    })));
+    await i.channel.send({ embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] });
+    return i.reply({ content: "✅ Menú de tickets publicado.", ephemeral: true });
+   }
+
+   const modal = new ModalBuilder();
+   if (action === "add") {
+    modal.setCustomId("ticketcfgmodal:add").setTitle("Añadir tipo de ticket");
+    modal.addComponents(
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("name").setLabel("Nombre del tipo").setStyle(TextInputStyle.Short).setMaxLength(80).setRequired(true)),
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("description").setLabel("Descripción breve (máx. 100)").setStyle(TextInputStyle.Short).setMaxLength(100).setRequired(true)),
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("category").setLabel("ID de la categoría de Discord").setStyle(TextInputStyle.Short).setRequired(true)),
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("emoji").setLabel("Emoji (opcional)").setStyle(TextInputStyle.Short).setMaxLength(20).setRequired(false)),
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("message").setLabel("Mensaje dentro del ticket (opcional)").setStyle(TextInputStyle.Paragraph).setMaxLength(1000).setRequired(false))
+    );
+   } else if (action === "remove") {
+    modal.setCustomId("ticketcfgmodal:remove").setTitle("Quitar tipo de ticket");
+    modal.addComponents(new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("name").setLabel("Nombre exacto del tipo").setStyle(TextInputStyle.Short).setMaxLength(80).setRequired(true)));
+   } else if (action === "panel") {
+    modal.setCustomId("ticketcfgmodal:panel").setTitle("Editar panel de tickets");
+    modal.addComponents(
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("title").setLabel("Título del panel").setStyle(TextInputStyle.Short).setMaxLength(256).setValue(settings.ticketPanel.title).setRequired(true)),
+     new ActionRowBuilder().addComponents(new TextInputBuilder().setCustomId("description").setLabel("Texto del panel").setStyle(TextInputStyle.Paragraph).setMaxLength(4000).setValue(settings.ticketPanel.description).setRequired(true))
+    );
+   } else return;
+   return i.showModal(modal);
+  }
+
+  if (i.isModalSubmit() && i.customId.startsWith("ticketcfgmodal:")) {
+   if (!i.memberPermissions?.has(PermissionsBitField.Flags.ManageGuild)) return i.reply({ content: "No tienes permiso para configurar los tickets.", ephemeral: true });
+   const all = db.all();
+   all.settings ||= {};
+   all.settings[i.guildId] ||= {};
+   const settings = all.settings[i.guildId];
+   settings.ticketTypes ||= [];
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • CircuMC", description: "Selecciona el motivo por el que necesitas ayuda." };
+   const action = i.customId.split(":")[1];
+
+   if (action === "add") {
+    const name = i.fields.getTextInputValue("name").trim();
+    const description = i.fields.getTextInputValue("description").trim();
+    const categoryId = i.fields.getTextInputValue("category").trim();
+    const category = await i.guild.channels.fetch(categoryId).catch(() => null);
+    if (!category || category.type !== ChannelType.GuildCategory) return i.reply({ content: "No encontré una categoría válida con ese ID. Copia el ID de una categoría de este servidor.", ephemeral: true });
+    if (settings.ticketTypes.some(t => t.name.toLowerCase() === name.toLowerCase())) return i.reply({ content: "Ya existe un tipo con ese nombre.", ephemeral: true });
+    if (settings.ticketTypes.length >= 25) return i.reply({ content: "Discord permite hasta 25 tipos de ticket.", ephemeral: true });
+    settings.ticketTypes.push({ name, description, categoryId, emoji: i.fields.getTextInputValue("emoji").trim() || "🎫", message: i.fields.getTextInputValue("message").trim() });
+    db.save();
+    return i.reply({ content: `✅ Tipo **${name}** añadido correctamente.`, ephemeral: true });
+   }
+   if (action === "remove") {
+    const name = i.fields.getTextInputValue("name").trim();
+    const before = settings.ticketTypes.length;
+    settings.ticketTypes = settings.ticketTypes.filter(t => t.name.toLowerCase() !== name.toLowerCase());
+    if (settings.ticketTypes.length === before) return i.reply({ content: "No encontré un tipo con ese nombre.", ephemeral: true });
+    db.save();
+    return i.reply({ content: `✅ Tipo **${name}** eliminado del menú. Los tickets abiertos no cambian.`, ephemeral: true });
+   }
+   if (action === "panel") {
+    settings.ticketPanel.title = i.fields.getTextInputValue("title");
+    settings.ticketPanel.description = i.fields.getTextInputValue("description");
+    db.save();
+    return i.reply({ content: "✅ Título y texto del panel actualizados. Pulsa «Publicar menú» para enviar la versión nueva.", ephemeral: true });
+   }
+  }
+
   if (i.isStringSelectMenu() && i.customId === "ticket:select") {
    const settings = db.all().settings?.[i.guildId];
    const type = settings?.ticketTypes?.find(t => t.name === i.values[0]) || null;
