@@ -26,9 +26,7 @@ module.exports = {
    return;
   }
 
-  if (!i.isButton()) return;
-
-  if (i.customId === "rules:discord" || i.customId === "rules:minecraft") {
+  if (i.isButton() && (i.customId === "rules:discord" || i.customId === "rules:minecraft")) {
    const discordRules = i.customId === "rules:discord";
    const rulesEmbed = new EmbedBuilder()
     .setColor(0x1677FF)
@@ -54,7 +52,7 @@ module.exports = {
    return i.reply({ embeds: [rulesEmbed], ephemeral: true });
   }
 
-  if (i.customId === "suggest_up" || i.customId === "suggest_down") {
+  if (i.isButton() && (i.customId === "suggest_up" || i.customId === "suggest_down")) {
    const entry = db.all().suggestions[i.message.id];
    if (!entry) return i.reply({ content: "Esta sugerencia ya no está disponible.", ephemeral: true });
    const up = i.customId === "suggest_up";
@@ -70,20 +68,32 @@ module.exports = {
    return i.update({ components: [row] });
   }
 
-  if (i.customId === "ticket:open") {
-   const existing = Object.values(db.all().tickets).find(t => t.guildId === i.guildId && t.userId === i.user.id && t.status === "open");
+  if (i.isStringSelectMenu() && i.customId === "ticket:select") {
+   const settings = db.all().settings?.[i.guildId];
+   const typeIndex = Number(i.values[0]);
+   const type = Number.isInteger(typeIndex) ? settings?.ticketTypes?.[typeIndex] : null;
+   if (!type) return i.reply({ content: "Esta opción de ticket ya no está disponible. Pide al equipo que publique el menú actualizado.", ephemeral: true });
+
+   const existing = Object.values(db.all().tickets).find(t =>
+    t.guildId === i.guildId && t.userId === i.user.id && t.status === "open" && t.typeName === type.name
+   );
    if (existing) {
     const existingChannel = i.guild.channels.cache.get(existing.channelId);
-    return i.reply({ content: existingChannel ? `Ya tienes un ticket abierto: ${existingChannel}` : "Ya tienes un ticket abierto. Contacta con el equipo.", ephemeral: true });
+    return i.reply({ content: existingChannel ? `Ya tienes un ticket de este tipo abierto: ${existingChannel}` : "Ya tienes un ticket de este tipo abierto.", ephemeral: true });
    }
-   const category = config.channels.ticketCategory;
-   if (!category) return i.reply({ content: "El sistema de tickets no está configurado. Falta TICKETS_CATEGORY_ID.", ephemeral: true });
+
+   const category = await i.guild.channels.fetch(type.categoryId).catch(() => null);
+   if (!category || category.type !== ChannelType.GuildCategory) {
+    return i.reply({ content: `La categoría configurada para **${type.name}** no existe o no está disponible. Avisa al equipo.`, ephemeral: true });
+   }
+
    await i.deferReply({ ephemeral: true });
-   const safeName = i.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 15) || "usuario";
+   const safeName = i.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 14) || "usuario";
+   const safeType = type.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-").slice(0, 12) || "ayuda";
    const channel = await i.guild.channels.create({
-    name: `ticket-${safeName}`,
+    name: `ticket-${safeType}-${safeName}`.slice(0, 90),
     type: ChannelType.GuildText,
-    parent: category,
+    parent: category.id,
     permissionOverwrites: [
      { id: i.guild.id, deny: [PermissionsBitField.Flags.ViewChannel] },
      { id: i.user.id, allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.SendMessages, PermissionsBitField.Flags.ReadMessageHistory, PermissionsBitField.Flags.AttachFiles] },
@@ -91,28 +101,46 @@ module.exports = {
      { id: client.user.id, allow: [PermissionsBitField.Flags.ViewChannel, PermissionsBitField.Flags.SendMessages, PermissionsBitField.Flags.ManageChannels] }
     ]
    });
-   db.all().tickets[channel.id] = { guildId: i.guildId, channelId: channel.id, userId: i.user.id, status: "open", createdAt: Date.now() };
+
+   db.all().tickets[channel.id] = {
+    guildId: i.guildId, channelId: channel.id, userId: i.user.id,
+    typeName: type.name, status: "open", createdAt: Date.now()
+   };
    db.save();
-   const closeRow = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId("ticket:close").setLabel("Cerrar ticket").setEmoji("🔒").setStyle(ButtonStyle.Danger));
-   await channel.send({ content: `Hola ${i.user}, explica aquí cómo podemos ayudarte.${config.roles.staff ? ` <@&${config.roles.staff}>` : ""}`, components: [closeRow], allowedMentions: { users: [i.user.id], roles: config.roles.staff ? [config.roles.staff] : [] } });
-   await logTicket(i.guild, `🎫 Ticket creado: ${channel} por ${i.user.tag} (${i.user.id})`);
-   return i.editReply({ content: `✅ Tu ticket fue creado: ${channel}` });
+
+   const closeRow = new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setCustomId("ticket:close").setLabel("Cerrar ticket").setEmoji("🔒").setStyle(ButtonStyle.Danger)
+   );
+   const ticketEmbed = new EmbedBuilder()
+    .setColor(0x1677FF)
+    .setTitle(`${type.emoji || "🎫"} ${type.name}`)
+    .setDescription(type.description + `\n\nHola ${i.user}, cuéntanos con detalle cómo podemos ayudarte. El equipo te atenderá cuando esté disponible.`)
+    .setFooter({ text: "CircuMC Network • Centro de soporte" })
+    .setTimestamp();
+   await channel.send({
+    content: `${i.user}${config.roles.staff ? ` • <@&${config.roles.staff}>` : ""}`,
+    embeds: [ticketEmbed],
+    components: [closeRow],
+    allowedMentions: { users: [i.user.id], roles: config.roles.staff ? [config.roles.staff] : [] }
+   });
+   await logTicket(i.guild, `🎫 Ticket **${type.name}** creado: ${channel} por ${i.user.tag} (${i.user.id})`);
+   return i.editReply({ content: `✅ Tu ticket de **${type.name}** fue creado: ${channel}` });
   }
 
-  if (i.customId === "ticket:close") {
+  if (i.isButton() && i.customId === "ticket:close") {
    const ticket = db.all().tickets[i.channelId];
    if (!ticket || ticket.status !== "open") return i.reply({ content: "Este canal no figura como un ticket abierto.", ephemeral: true });
    const isOwner = ticket.userId === i.user.id;
    const isStaff = i.memberPermissions?.has(PermissionsBitField.Flags.ManageChannels) || (config.roles.staff && i.member.roles?.cache?.has(config.roles.staff));
    if (!isOwner && !isStaff) return i.reply({ content: "Solo quien abrió el ticket o el equipo autorizado puede cerrarlo.", ephemeral: true });
    ticket.status = "closed"; ticket.closedAt = Date.now(); ticket.closedBy = i.user.id; db.save();
-   await logTicket(i.guild, `🔒 Ticket cerrado: #${i.channel.name} por ${i.user.tag}`);
+   await logTicket(i.guild, `🔒 Ticket **${ticket.typeName || "Soporte"}** cerrado: #${i.channel.name} por ${i.user.tag}`);
    await i.reply({ content: "🔒 Ticket cerrado. Este canal se eliminará en unos segundos." });
    setTimeout(() => i.channel.delete("Ticket cerrado").catch(() => {}), 5000);
    return;
   }
 
-  if (i.customId === "giveaway:join") {
+  if (i.isButton() && i.customId === "giveaway:join") {
    const giveaway = db.all().giveaways[i.message.id];
    if (!giveaway || giveaway.ended || Date.now() >= giveaway.endAt) return i.reply({ content: "Este sorteo ya terminó.", ephemeral: true });
    if (giveaway.entrants.includes(i.user.id)) return i.reply({ content: "Ya estás participando en este sorteo.", ephemeral: true });
