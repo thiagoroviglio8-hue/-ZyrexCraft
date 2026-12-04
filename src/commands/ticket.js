@@ -37,7 +37,8 @@ module.exports = {
       .addStringOption(o => o.setName("nombre").setDescription("Nombre que verá el usuario").setRequired(true).setMaxLength(80))
       .addStringOption(o => o.setName("descripcion").setDescription("Explica para qué sirve esta opción").setRequired(true).setMaxLength(100))
       .addChannelOption(o => o.setName("categoria").setDescription("Categoría donde se crearán estos tickets").addChannelTypes(ChannelType.GuildCategory).setRequired(true))
-      .addStringOption(o => o.setName("emoji").setDescription("Emoji opcional para el menú").setRequired(false).setMaxLength(20)))
+      .addStringOption(o => o.setName("emoji").setDescription("Emoji opcional para el menú").setRequired(false).setMaxLength(20))
+      .addStringOption(o => o.setName("mensaje").setDescription("Texto personalizado que aparecerá dentro del ticket").setRequired(false).setMaxLength(1000)))
     .addSubcommand(sub => sub
       .setName("quitar")
       .setDescription("Elimina un tipo de ticket del menú.")
@@ -55,13 +56,14 @@ module.exports = {
       const description = i.options.getString("descripcion").trim();
       const category = i.options.getChannel("categoria");
       const emoji = i.options.getString("emoji") || "🎫";
+      const message = i.options.getString("mensaje") || "";
       if (settings.ticketTypes.some(t => t.name.toLowerCase() === name.toLowerCase())) {
         return i.reply({ content: "⚠️ Ya existe un tipo de ticket con ese nombre.", ephemeral: true });
       }
       if (settings.ticketTypes.length >= 25) {
         return i.reply({ content: "⚠️ Discord permite un máximo de 25 opciones en este menú. Elimina una antes de añadir otra.", ephemeral: true });
       }
-      settings.ticketTypes.push({ name, description, categoryId: category.id, emoji });
+      settings.ticketTypes.push({ name, description, categoryId: category.id, emoji, message });
       db.save();
       return i.reply({ content: `✅ Añadí **${name}** al menú. Los tickets de este tipo se crearán en ${category}.`, ephemeral: true });
     }
