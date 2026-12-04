@@ -127,10 +127,16 @@ module.exports = {
    if (action === "add") {
     const name = i.fields.getTextInputValue("name").trim();
     const description = i.fields.getTextInputValue("description").trim();
-    const categoryId = config.channels.ticketCategory || i.channel?.parentId;
-    const category = categoryId ? await i.guild.channels.fetch(categoryId).catch(() => null) : null;
+    const categoryId = config.channels.ticketCategory || settings.ticketCategoryId || i.channel?.parentId;
+    let category = categoryId ? await i.guild.channels.fetch(categoryId).catch(() => null) : null;
     if (!category || category.type !== ChannelType.GuildCategory) {
-     return i.reply({ content: "Para crear tickets, configura una categoría predeterminada: abre /ticket config desde un canal que esté dentro de la categoría donde quieres guardar los tickets, o configura TICKETS_CATEGORY_ID en el bot.", ephemeral: true });
+     try {
+      category = await i.guild.channels.create({ name: "🎫 TICKETS", type: ChannelType.GuildCategory });
+      settings.ticketCategoryId = category.id;
+     } catch (error) {
+      console.error("No se pudo crear la categoría de tickets:", error);
+      return i.reply({ content: "No pude crear la categoría «TICKETS». Dale al bot el permiso «Administrar canales» y vuelve a intentarlo.", ephemeral: true });
+     }
     }
     if (settings.ticketTypes.some(t => t.name.toLowerCase() === name.toLowerCase())) return i.reply({ content: "Ya existe un tipo con ese nombre.", ephemeral: true });
     if (settings.ticketTypes.length >= 25) return i.reply({ content: "Discord permite hasta 25 tipos de ticket.", ephemeral: true });
