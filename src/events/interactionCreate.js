@@ -70,8 +70,7 @@ module.exports = {
 
   if (i.isStringSelectMenu() && i.customId === "ticket:select") {
    const settings = db.all().settings?.[i.guildId];
-   const typeIndex = Number(i.values[0]);
-   const type = Number.isInteger(typeIndex) ? settings?.ticketTypes?.[typeIndex] : null;
+   const type = settings?.ticketTypes?.find(t => t.name === i.values[0]) || null;
    if (!type) return i.reply({ content: "Esta opción de ticket ya no está disponible. Pide al equipo que publique el menú actualizado.", ephemeral: true });
 
    const existing = Object.values(db.all().tickets).find(t =>
