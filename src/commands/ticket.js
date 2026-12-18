@@ -11,7 +11,7 @@ function getSettings(guildId) {
   const settings = all.settings[guildId];
   settings.ticketTypes ||= [];
   settings.ticketPanel ||= {
-    title: "🎫 Centro de soporte • CircuMC",
+    title: "🎫 Centro de soporte • MineNovate Market",
     description: "Selecciona en el menú el motivo por el que necesitas ayuda. Se abrirá un canal privado para que el equipo pueda atenderte."
   };
   return settings;
@@ -28,13 +28,13 @@ module.exports = {
     const settings = getSettings(i.guildId);
     const embed = new EmbedBuilder()
       .setColor(0x1677FF)
-      .setTitle("⚙️ Configuración de tickets • CircuMC")
+      .setTitle("⚙️ Configuración de tickets • MineNovate Market")
       .setDescription("Administra el sistema desde este menú. Puedes crear tipos, editar el panel, publicar el menú y consultar o eliminar opciones.")
       .addFields(
         { name: "Tipos configurados", value: String(settings.ticketTypes.length), inline: true },
         { name: "Panel", value: settings.ticketPanel.title, inline: true }
       )
-      .setFooter({ text: "CircuMC Network • Solo administradores" });
+      .setFooter({ text: "MineNovate Market • Solo administradores" });
     const row1 = new ActionRowBuilder().addComponents(
       new ButtonBuilder().setCustomId("ticketcfg:add").setLabel("Añadir tipo").setEmoji("➕").setStyle(ButtonStyle.Success),
       new ButtonBuilder().setCustomId("ticketcfg:remove").setLabel("Quitar tipo").setEmoji("➖").setStyle(ButtonStyle.Danger),
