@@ -3,7 +3,6 @@ module.exports = {
   token: process.env.DISCORD_TOKEN,
   clientId: process.env.CLIENT_ID,
   guildId: process.env.GUILD_ID || null,
-  marketUrl: process.env.MARKET_URL || null,
   channels: {
     welcome: process.env.WELCOME_CHANNEL_ID, goodbye: process.env.GOODBYE_CHANNEL_ID,
     logs: process.env.LOG_CHANNEL_ID, suggestions: process.env.SUGGESTIONS_CHANNEL_ID,
