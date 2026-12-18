@@ -88,14 +88,13 @@ client.on("guildMemberAdd", async member => {
   if (channel) {
     const welcomeEmbed = new EmbedBuilder()
       .setColor(0x1677FF)
-      .setTitle("🛍️ MineNovate Market")
+      .setTitle("🌐 MineNovate Network")
       .setDescription(`¡Bienvenido/a ${member} a nuestra comunidad!\n\n👤 **Eres nuestro usuario número:** ${member.guild.memberCount}\n\n¡Gracias por unirte a nuestro Discord! 💙`)
       .addFields(
-        { name: "🛒 MARKETPLACE", value: config.marketUrl || "Próximamente", inline: false },
         { name: "⛏️ SERVIDOR MINECRAFT", value: `IP: ${config.minecraft.ip}\nPuerto: ${config.minecraft.port}\nVersión: ${config.minecraft.version}`, inline: false }
       )
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "MineNovate Market • ¡Disfruta tu estadía!" })
+      .setFooter({ text: "MineNovate Network • ¡Disfruta tu estadía!" })
       .setTimestamp();
     channel.send({ embeds: [welcomeEmbed] }).catch(() => {});
   }
@@ -114,7 +113,7 @@ client.on("guildMemberRemove", async member => {
     db.save();
   }
   const channel = config.channels.goodbye ? member.guild.channels.cache.get(config.channels.goodbye) : null;
-  if (channel) channel.send(`👋 **${member.user.username}** salió de MineNovate Market.`).catch(() => {});
+  if (channel) channel.send(`👋 **${member.user.username}** salió de MineNovate Network.`).catch(() => {});
 });
 
 client.once("ready", async readyClient => {
