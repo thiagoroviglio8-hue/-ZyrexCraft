@@ -14,6 +14,11 @@ function getSettings(guildId) {
     title: "🎫 Centro de soporte • MineNovate Market",
     description: "Selecciona en el menú el motivo por el que necesitas ayuda. Se abrirá un canal privado para que el equipo pueda atenderte."
   };
+  for (const key of ["title", "description"]) {
+    if (typeof settings.ticketPanel[key] === "string") {
+      settings.ticketPanel[key] = settings.ticketPanel[key].replace(/CircuMC Network|CircuMC|CIRCUMC/gi, "MineNovate Market");
+    }
+  }
   return settings;
 }
 
