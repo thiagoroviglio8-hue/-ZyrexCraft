@@ -53,6 +53,9 @@ module.exports = {
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
    settings.ticketPanel ||= { title: "🎫 Centro de soporte • MineNovate Market", description: "Selecciona el motivo por el que necesitas ayuda." };
+   for (const key of ["title", "description"]) {
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/CircuMC Network|CircuMC|CIRCUMC/gi, "MineNovate Market");
+   }
 
    if (action === "list") {
     const lines = settings.ticketTypes.map((t, n) => `${n + 1}. ${t.emoji || "🎫"} **${t.name}** — ${t.description}`);
@@ -96,6 +99,9 @@ module.exports = {
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
    settings.ticketPanel ||= { title: "🎫 Centro de soporte • MineNovate Market", description: "Selecciona el motivo por el que necesitas ayuda." };
+   for (const key of ["title", "description"]) {
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/CircuMC Network|CircuMC|CIRCUMC/gi, "MineNovate Market");
+   }
    const action = i.customId.split(":")[1];
 
    if (action === "add") {
