@@ -1,6 +1,6 @@
-# MINENOVATE MARKET — Discord Bot
+# MINENOVATE NETWORK — Discord Bot
 
-Bot comunitario oficial de **MineNovate Market**, desarrollado con JavaScript, Discord.js v14 y Node.js 24.
+Bot comunitario oficial de **MineNovate Network**, desarrollado con JavaScript, Discord.js v14 y Node.js 24.
 
 ## Comandos incluidos
 - /ping, /perfil, /diario, /top, /saldo, /pagar, /trabajar.
