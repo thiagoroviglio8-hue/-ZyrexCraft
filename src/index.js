@@ -92,7 +92,7 @@ client.on("guildMemberAdd", async member => {
       .setDescription(`¡Bienvenido/a ${member} a nuestra comunidad!\n\n👤 **Eres nuestro usuario número:** ${member.guild.memberCount}\n\n¡Gracias por unirte a nuestro Discord! 💙`)
       .addFields(
         { name: "🛒 MARKETPLACE", value: config.marketUrl || "Próximamente", inline: false },
-        { name: "⛏️ SERVIDOR MINECRAFT", value: `IP: \\`${config.minecraft.ip}\\`\\nPuerto: \\`${config.minecraft.port}\\`\\nVersión: \\`${config.minecraft.version}\\``, inline: false }
+        { name: "⛏️ SERVIDOR MINECRAFT", value: `IP: ${config.minecraft.ip}\nPuerto: ${config.minecraft.port}\nVersión: ${config.minecraft.version}`, inline: false }
       )
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
       .setFooter({ text: "MineNovate Market • ¡Disfruta tu estadía!" })
