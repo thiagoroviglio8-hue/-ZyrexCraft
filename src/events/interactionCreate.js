@@ -52,9 +52,9 @@ module.exports = {
    all.settings[i.guildId] ||= {};
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
-   settings.ticketPanel ||= { title: "🎫 Centro de soporte • MineNovate Network", description: "Selecciona el motivo por el que necesitas ayuda." };
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • Black Moon", description: "Selecciona el motivo por el que necesitas ayuda." };
    for (const key of ["title", "description"]) {
-    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/CircuMC Network|CircuMC|CIRCUMC/gi, "MineNovate Network");
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/Black Moon|Black Moon|Black Moon/gi, "Black Moon");
    }
 
    if (action === "list") {
@@ -63,7 +63,7 @@ module.exports = {
    }
    if (action === "publish") {
     if (!settings.ticketTypes.length) return i.reply({ content: "Primero pulsa «Añadir tipo» para crear al menos una opción.", ephemeral: true });
-    const embed = new EmbedBuilder().setColor(0x1677FF).setTitle(settings.ticketPanel.title).setDescription(settings.ticketPanel.description).setFooter({ text: "MineNovate Network • Centro de soporte" }).setTimestamp();
+    const embed = new EmbedBuilder().setColor(0x6D28D9).setTitle(settings.ticketPanel.title).setDescription(settings.ticketPanel.description).setFooter({ text: "Black Moon • Centro de soporte" }).setTimestamp();
     const menu = new StringSelectMenuBuilder().setCustomId("ticket:select").setPlaceholder("Selecciona qué tipo de ayuda necesitas...").addOptions(settings.ticketTypes.map(t => ({
      label: t.name.slice(0, 100), description: t.description.slice(0, 100), value: t.name, emoji: t.emoji || "🎫"
     })));
@@ -98,9 +98,9 @@ module.exports = {
    all.settings[i.guildId] ||= {};
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
-   settings.ticketPanel ||= { title: "🎫 Centro de soporte • MineNovate Network", description: "Selecciona el motivo por el que necesitas ayuda." };
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • Black Moon", description: "Selecciona el motivo por el que necesitas ayuda." };
    for (const key of ["title", "description"]) {
-    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/CircuMC Network|CircuMC|CIRCUMC/gi, "MineNovate Network");
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/Black Moon|Black Moon|Black Moon/gi, "Black Moon");
    }
    const action = i.customId.split(":")[1];
 
@@ -183,10 +183,10 @@ module.exports = {
     new ButtonBuilder().setCustomId("ticket:close").setLabel("Cerrar ticket").setEmoji("🔒").setStyle(ButtonStyle.Danger)
    );
    const ticketEmbed = new EmbedBuilder()
-    .setColor(0x1677FF)
+    .setColor(0x6D28D9)
     .setTitle(`${type.emoji || "🎫"} ${type.name}`)
     .setDescription(type.message || (type.description + `\n\nHola ${i.user}, cuéntanos con detalle cómo podemos ayudarte. El equipo te atenderá cuando esté disponible.`))
-    .setFooter({ text: "MineNovate Network • Centro de soporte" })
+    .setFooter({ text: "Black Moon • Centro de soporte" })
     .setTimestamp();
    await channel.send({
     content: `${i.user}${config.roles.staff ? ` • <@&${config.roles.staff}>` : ""}`,
