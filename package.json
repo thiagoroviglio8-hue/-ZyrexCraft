@@ -1,7 +1,7 @@
 {
-  "name": "minenovate-network-discord-bot",
+  "name": "black-moon-discord-bot",
   "version": "1.0.0",
-  "description": "Bot comunitario oficial de MineNovate Network",
+  "description": "Bot comunitario oficial de Black Moon",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
