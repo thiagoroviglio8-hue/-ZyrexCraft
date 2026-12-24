@@ -1,6 +1,6 @@
-# BLACK MOON — Discord Bot
+# Capi MC Network — Discord Bot
 
-Bot comunitario oficial de **Black Moon**, desarrollado con JavaScript, Discord.js v14 y Node.js 24.
+Bot comunitario oficial de **Capi MC Network**, desarrollado con JavaScript, Discord.js v14 y Node.js 24.
 
 ## Comandos incluidos
 - /ping, /perfil, /diario, /top, /saldo, /pagar, /trabajar.
