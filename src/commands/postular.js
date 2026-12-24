@@ -10,7 +10,7 @@ module.exports = {
   if (!channel) return i.reply({ content: "No está configurado APPLICATIONS_CHANNEL_ID o no encuentro ese canal.", ephemeral: true });
   const puesto = i.options.getString("puesto"), experiencia = i.options.getString("experiencia"), motivo = i.options.getString("motivo");
   await channel.send({ content: "📨 **Nueva postulación**", embeds: [{
-   color: 0x1677FF, title: `Postulación de ${i.user.tag}`,
+   color: 0x6D28D9, title: `Postulación de ${i.user.tag}`,
    description: `**Usuario:** ${i.user}\n**Puesto:** ${puesto}\n**Experiencia:** ${experiencia}\n**Motivo:** ${motivo}`
   }] });
   await i.reply({ content: "✅ Tu postulación fue enviada al equipo. ¡Gracias por participar!", ephemeral: true });
