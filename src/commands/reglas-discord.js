@@ -9,7 +9,7 @@ module.exports = {
   async execute(i) {
     const embed = new EmbedBuilder()
       .setColor(0x6D28D9)
-      .setTitle("💬 REGLAMENTO DE DISCORD • Black Moon")
+      .setTitle("💬 REGLAMENTO DE DISCORD • Capi MC Network")
       .setDescription([
         "**1. Respeto y convivencia** — Trata a todos con respeto. No se permite acoso, amenazas, discriminación ni insultos dirigidos a otros miembros.",
         "**2. Spam y mensajes** — Evita el flood, mensajes repetidos, cadenas y menciones masivas o innecesarias.",
@@ -20,7 +20,7 @@ module.exports = {
         "**7. Staff y reportes** — Sigue las instrucciones del equipo. Si tienes un problema, repórtalo con calma y aporta contexto o pruebas.",
         "**8. Evasión de sanciones** — No utilices cuentas alternativas ni otros métodos para evitar una medida de moderación."
       ].join("\n\n"))
-      .setFooter({ text: "Black Moon • El equipo puede moderar según la gravedad del caso" })
+      .setFooter({ text: "Capi MC Network • El equipo puede moderar según la gravedad del caso" })
       .setTimestamp();
 
     await i.channel.send({ embeds: [embed] });
