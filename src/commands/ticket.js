@@ -16,7 +16,7 @@ function getSettings(guildId) {
   };
   for (const key of ["title", "description"]) {
     if (typeof settings.ticketPanel[key] === "string") {
-      settings.ticketPanel[key] = settings.ticketPanel[key].replace(/Black Moon|Black Moon|Black Moon/gi, "Black Moon");
+      settings.ticketPanel[key] = settings.ticketPanel[key].replace(/MineNovate(?: Market)?|CircuMC(?: Network)?|CIRCUMC/gi, "Black Moon");
     }
   }
   return settings;
