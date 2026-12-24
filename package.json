@@ -1,7 +1,7 @@
 {
-  "name": "black-moon-discord-bot",
+  "name": "capi-mc-network-discord-bot",
   "version": "1.0.0",
-  "description": "Bot comunitario oficial de Black Moon",
+  "description": "Bot comunitario oficial de Capi MC Network",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
