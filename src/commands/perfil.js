@@ -8,10 +8,10 @@ module.exports = {
   const u = db.user(target.id);
   const card = new EmbedBuilder()
    .setColor(0x6D28D9)
-   .setTitle("Perfil de Black Moon")
+   .setTitle("Perfil de Capi MC Network")
    .setThumbnail(target.displayAvatarURL())
    .setDescription(`**Usuario:** ${target}\n**Nivel:** ${u.level}\n**XP:** ${u.xp}\n**Monedas:** ${u.coins}\n**Mensajes:** ${u.messages}`)
-   .setFooter({ text: "Black Moon • Comunidad" });
+   .setFooter({ text: "Capi MC Network • Comunidad" });
   await i.reply({ embeds: [card] });
  }
 };
