@@ -26,32 +26,6 @@ module.exports = {
    return;
   }
 
-  if (i.isButton() && (i.customId === "rules:discord" || i.customId === "rules:minecraft")) {
-   const discordRules = i.customId === "rules:discord";
-   const rulesEmbed = new EmbedBuilder()
-    .setColor(0x1677FF)
-    .setTitle(discordRules ? "💬 REGLAS DE DISCORD" : "⛏️ REGLAS DE MINECRAFT")
-    .setDescription(discordRules
-      ? [
-          "**1. Respeto:** trata bien a todos los miembros. No se permiten insultos, acoso ni discriminación.",
-          "**2. Spam:** evita mensajes repetidos, flood y menciones innecesarias.",
-          "**3. Publicidad:** no publiques invitaciones o promociones sin autorización del equipo.",
-          "**4. Contenido:** no compartas contenido ilegal, explícito o que pueda perjudicar a otros.",
-          "**5. Staff:** respeta las indicaciones del equipo y utiliza los canales correspondientes para pedir ayuda.",
-          "**6. Convivencia:** no provoques discusiones ni intentes evadir sanciones."
-        ].join("\n\n")
-      : [
-          "**1. Juego limpio:** no uses hacks, clientes modificados para obtener ventajas ni trampas.",
-          "**2. Bugs y exploits:** no abuses de errores del servidor; informa al equipo si encuentras uno.",
-          "**3. Respeto:** no acoses, amenaces ni molestes intencionalmente a otros jugadores.",
-          "**4. Construcciones y terrenos:** respeta las construcciones y pertenencias de los demás.",
-          "**5. Chat:** no hagas spam, publicidad no autorizada ni compartas contenido inapropiado.",
-          "**6. Staff:** sigue las indicaciones del equipo y presenta pruebas si necesitas reportar un problema."
-        ].join("\n\n"))
-    .setFooter({ text: "CircuMC Network • El incumplimiento puede conllevar sanciones" });
-   return i.reply({ embeds: [rulesEmbed], ephemeral: true });
-  }
-
   if (i.isButton() && (i.customId === "suggest_up" || i.customId === "suggest_down")) {
    const entry = db.all().suggestions[i.message.id];
    if (!entry) return i.reply({ content: "Esta sugerencia ya no está disponible.", ephemeral: true });
@@ -78,7 +52,10 @@ module.exports = {
    all.settings[i.guildId] ||= {};
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
-   settings.ticketPanel ||= { title: "🎫 Centro de soporte • CircuMC", description: "Selecciona el motivo por el que necesitas ayuda." };
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • Capi MC Network", description: "Selecciona el motivo por el que necesitas ayuda." };
+   for (const key of ["title", "description"]) {
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/MineNovate(?: Market)?|CircuMC(?: Network)?|CIRCUMC/gi, "Capi MC Network");
+   }
 
    if (action === "list") {
     const lines = settings.ticketTypes.map((t, n) => `${n + 1}. ${t.emoji || "🎫"} **${t.name}** — ${t.description}`);
@@ -86,7 +63,7 @@ module.exports = {
    }
    if (action === "publish") {
     if (!settings.ticketTypes.length) return i.reply({ content: "Primero pulsa «Añadir tipo» para crear al menos una opción.", ephemeral: true });
-    const embed = new EmbedBuilder().setColor(0x1677FF).setTitle(settings.ticketPanel.title).setDescription(settings.ticketPanel.description).setFooter({ text: "CircuMC Network • Centro de soporte" }).setTimestamp();
+    const embed = new EmbedBuilder().setColor(0x6D28D9).setTitle(settings.ticketPanel.title).setDescription(settings.ticketPanel.description).setFooter({ text: "Capi MC Network • Centro de soporte" }).setTimestamp();
     const menu = new StringSelectMenuBuilder().setCustomId("ticket:select").setPlaceholder("Selecciona qué tipo de ayuda necesitas...").addOptions(settings.ticketTypes.map(t => ({
      label: t.name.slice(0, 100), description: t.description.slice(0, 100), value: t.name, emoji: t.emoji || "🎫"
     })));
@@ -121,7 +98,10 @@ module.exports = {
    all.settings[i.guildId] ||= {};
    const settings = all.settings[i.guildId];
    settings.ticketTypes ||= [];
-   settings.ticketPanel ||= { title: "🎫 Centro de soporte • CircuMC", description: "Selecciona el motivo por el que necesitas ayuda." };
+   settings.ticketPanel ||= { title: "🎫 Centro de soporte • Capi MC Network", description: "Selecciona el motivo por el que necesitas ayuda." };
+   for (const key of ["title", "description"]) {
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/MineNovate(?: Market)?|CircuMC(?: Network)?|CIRCUMC/gi, "Capi MC Network");
+   }
    const action = i.customId.split(":")[1];
 
    if (action === "add") {
@@ -203,10 +183,10 @@ module.exports = {
     new ButtonBuilder().setCustomId("ticket:close").setLabel("Cerrar ticket").setEmoji("🔒").setStyle(ButtonStyle.Danger)
    );
    const ticketEmbed = new EmbedBuilder()
-    .setColor(0x1677FF)
+    .setColor(0x6D28D9)
     .setTitle(`${type.emoji || "🎫"} ${type.name}`)
     .setDescription(type.message || (type.description + `\n\nHola ${i.user}, cuéntanos con detalle cómo podemos ayudarte. El equipo te atenderá cuando esté disponible.`))
-    .setFooter({ text: "CircuMC Network • Centro de soporte" })
+    .setFooter({ text: "Capi MC Network • Centro de soporte" })
     .setTimestamp();
    await channel.send({
     content: `${i.user}${config.roles.staff ? ` • <@&${config.roles.staff}>` : ""}`,

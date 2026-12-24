@@ -7,6 +7,6 @@ module.exports = {
  async execute(i) {
   const user = i.options.getUser("usuario"), rows = (db.all().warnings[user.id] || []).filter(w => w.guild === i.guildId);
   const desc = rows.length ? rows.map((w,n) => `**${n+1}.** ${w.reason} — <@!${w.moderator}>`).join("\n") : "Este miembro no tiene advertencias registradas.";
-  await i.reply({ embeds: [new EmbedBuilder().setColor(0x1677FF).setTitle(`Advertencias de ${user.tag}`).setDescription(desc)], ephemeral: true });
+  await i.reply({ embeds: [new EmbedBuilder().setColor(0x6D28D9).setTitle(`Advertencias de ${user.tag}`).setDescription(desc)], ephemeral: true });
  }
 };

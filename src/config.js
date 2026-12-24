@@ -15,8 +15,8 @@ module.exports = {
     invite30: process.env.INVITE_REWARD_30_ROLE_ID
   },
   minecraft: {
-    ip: process.env.MINECRAFT_IP || "Configura la IP",
+    ip: process.env.MINECRAFT_IP || "No configurada",
     port: process.env.MINECRAFT_PORT || "25565",
-    version: process.env.MINECRAFT_VERSION || "1.21.4"
+    version: process.env.MINECRAFT_VERSION || "No especificada"
   }
 };

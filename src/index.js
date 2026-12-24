@@ -87,16 +87,14 @@ client.on("guildMemberAdd", async member => {
   const channel = config.channels.welcome ? member.guild.channels.cache.get(config.channels.welcome) : null;
   if (channel) {
     const welcomeEmbed = new EmbedBuilder()
-      .setColor(0x1677FF)
-      .setTitle("🔮 CircuMC • Network")
+      .setColor(0x6D28D9)
+      .setTitle("🌐 Capi MC Network")
       .setDescription(`¡Bienvenido/a ${member} a nuestra comunidad!\n\n👤 **Eres nuestro usuario número:** ${member.guild.memberCount}\n\n¡Gracias por unirte a nuestro Discord! 💙`)
       .addFields(
-        { name: "🛒 TIENDA OFICIAL", value: "[circumc.netlify.app](https://circumc.netlify.app/)", inline: false },
-        { name: "☕ IP JAVA", value: "`circumc.play.minekube.net`", inline: true },
-        { name: "🪨 BEDROCK", value: "Puerto: `25565`", inline: true }
+        { name: "⛏️ SERVIDOR MINECRAFT", value: `IP: ${config.minecraft.ip}\nPuerto: ${config.minecraft.port}\nVersión: ${config.minecraft.version}`, inline: false }
       )
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "CircuMC Network • ¡Disfruta tu estadía!" })
+      .setFooter({ text: "Capi MC Network • ¡Disfruta tu estadía!" })
       .setTimestamp();
     channel.send({ embeds: [welcomeEmbed] }).catch(() => {});
   }
@@ -115,7 +113,7 @@ client.on("guildMemberRemove", async member => {
     db.save();
   }
   const channel = config.channels.goodbye ? member.guild.channels.cache.get(config.channels.goodbye) : null;
-  if (channel) channel.send(`👋 **${member.user.username}** salió de CircuMC.`).catch(() => {});
+  if (channel) channel.send(`👋 **${member.user.username}** salió de Capi MC Network.`).catch(() => {});
 });
 
 client.once("ready", async readyClient => {

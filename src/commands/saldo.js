@@ -6,6 +6,6 @@ module.exports = {
  async execute(i) {
   const target = i.options.getUser("usuario") || i.user;
   const u = db.user(target.id);
-  await i.reply({ embeds: [new EmbedBuilder().setColor(0x1677FF).setTitle("💰 Saldo").setDescription(`${target} tiene **${u.coins} monedas**.`)] });
+  await i.reply({ embeds: [new EmbedBuilder().setColor(0x6D28D9).setTitle("💰 Saldo").setDescription(`${target} tiene **${u.coins} monedas**.`)] });
  }
 };
