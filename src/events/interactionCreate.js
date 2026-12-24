@@ -54,7 +54,7 @@ module.exports = {
    settings.ticketTypes ||= [];
    settings.ticketPanel ||= { title: "🎫 Centro de soporte • Black Moon", description: "Selecciona el motivo por el que necesitas ayuda." };
    for (const key of ["title", "description"]) {
-    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/Black Moon|Black Moon|Black Moon/gi, "Black Moon");
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/MineNovate(?: Market)?|CircuMC(?: Network)?|CIRCUMC/gi, "Black Moon");
    }
 
    if (action === "list") {
@@ -100,7 +100,7 @@ module.exports = {
    settings.ticketTypes ||= [];
    settings.ticketPanel ||= { title: "🎫 Centro de soporte • Black Moon", description: "Selecciona el motivo por el que necesitas ayuda." };
    for (const key of ["title", "description"]) {
-    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/Black Moon|Black Moon|Black Moon/gi, "Black Moon");
+    if (typeof settings.ticketPanel[key] === "string") settings.ticketPanel[key] = settings.ticketPanel[key].replace(/MineNovate(?: Market)?|CircuMC(?: Network)?|CIRCUMC/gi, "Black Moon");
    }
    const action = i.customId.split(":")[1];
 
