@@ -9,7 +9,7 @@ module.exports = {
   async execute(i) {
     const embed = new EmbedBuilder()
       .setColor(0x6D28D9)
-      .setTitle("⛏️ REGLAMENTO DE MINECRAFT • Black Moon")
+      .setTitle("⛏️ REGLAMENTO DE MINECRAFT • Capi MC Network")
       .setDescription([
         "**1. Juego limpio** — No utilices hacks, trampas, clientes modificados con ventajas injustas ni automatizaciones prohibidas.",
         "**2. Bugs y exploits** — No abuses de errores, duplicaciones o fallos del servidor. Informa al equipo si encuentras alguno.",
@@ -20,7 +20,7 @@ module.exports = {
         "**7. Uso de errores** — No aproveches fallos para obtener ventajas o perjudicar la experiencia de otros.",
         "**8. Indicaciones del equipo** — Respeta las decisiones del staff. Para reportar una situación, aporta pruebas y utiliza los canales correspondientes."
       ].join("\n\n"))
-      .setFooter({ text: "Black Moon • Las sanciones dependerán de la gravedad y las pruebas" })
+      .setFooter({ text: "Capi MC Network • Las sanciones dependerán de la gravedad y las pruebas" })
       .setTimestamp();
 
     await i.channel.send({ embeds: [embed] });
